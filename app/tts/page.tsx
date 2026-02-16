@@ -23,8 +23,58 @@ type InterviewSet = {
   label: string;
   sequence: number[]; // question IDs in interview order
 };
-
-const valenciaQuestions: InterviewQuestion[] = [
+const programEntranceQuestions: InterviewQuestion[] = [
+  { id: 1, text: "Please introduce yourself.", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 2, text: "Why do you want to enter this university?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 3, text: "What are you interested in studying?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 4, text: "What do you usually do after school?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 5, text: "What is your favorite subject and why?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 6, text: "Tell me about something you worked hard on.", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 7, text: "What are your strengths?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 8, text: "What is something you want to improve about yourself?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 9, text: "Why are you interested in English?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 10, text: "Tell me about an experience communicating with someone from another country.", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 11, text: "What kind of student do you think you are?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 12, text: "What do you want to do in the future?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 13, text: "What do you expect from university life?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 14, text: "When do you prefer working in a team, and when alone?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+  { id: 15, text: "Is there anything else you want us to know about you?", hint: "", targetSeconds: { min: 20, max: 40 }, tags: [], modelAnswer: "" },
+];
+const programPlacementQuestions: InterviewQuestion[] = [
+  { id: 1, text: "Tell me about yourself.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 2, text: "What motivated you to study English seriously?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 3, text: "Describe a learning success you are proud of.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 4, text: "Describe a failure and what you learned from it.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 5, text: "What learning strategies work best for you?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 6, text: "How do you usually participate in class discussions?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 7, text: "What makes a good communicator?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 8, text: "Describe a situation where you solved a problem.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 9, text: "What skills do you want to improve most?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 10, text: "How do you continue learning outside the classroom?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 11, text: "What role do you take in group work?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 12, text: "Describe a challenge you recently overcame.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 13, text: "What kind of classes help you learn best?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 14, text: "How do you handle disagreements with others?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 15, text: "What goals do you want to achieve this year?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+];
+const programStudyAbroadQuestions: InterviewQuestion[] = [
+  { id: 1, text: "Tell me about yourself.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 2, text: "Why do you want to study abroad?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 3, text: "Which country and school do you want to study at, and why?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 4, text: "What do you want to learn most from the study abroad program?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 5, text: "What area of study are you interested in, and why?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 6, text: "Describe a time you adapted to a new environment.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 7, text: "How do you handle cultural differences?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 8, text: "What would you do if communication becomes difficult?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 9, text: "Describe a situation where you acted independently.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 10, text: "How will you deal with homesickness or stress?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 11, text: "What strengths will help you succeed abroad?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 12, text: "How will this experience affect your future career?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 13, text: "Describe a time you worked with diverse people.", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 14, text: "How will you contribute to the host community?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+  { id: 15, text: "Why should we select you?", hint: "", targetSeconds: { min: 20, max: 45 }, tags: [], modelAnswer: "" },
+];
+const programValenciaQuestions: InterviewQuestion[] = [
   {
     id: 1,
     text: "Tell me about yourself.",
@@ -161,8 +211,410 @@ const valenciaQuestions: InterviewQuestion[] = [
       "In five years, I hope to be working in a service or hospitality-related job where I can use the skills I learned abroad. I want to continue improving my English and contribute to a team that values communication and guest satisfaction.",
   },
 ];
+const programJobQuestions: InterviewQuestion[] = [
+  {
+    id: 1,
+    text: "Tell me about yourself.",
+    hint: "自己紹介・学業・経験・興味をまとめる。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["self-introduction"],
+    modelAnswer: "",
+  },
+  {
+    id: 2,
+    text: "Why do you want to apply to this company?",
+    hint: "会社への関心＋将来目標とのつながり。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["motivation"],
+    modelAnswer: "",
+  },
+  {
+    id: 3,
+    text: "What kind of job would you like to do here?",
+    hint: "やりたい仕事＋理由。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["goal"],
+    modelAnswer: "",
+  },
+  {
+    id: 4,
+    text: "How would your friends describe you?",
+    hint: "他人から見た性格。",
+    targetSeconds: { min: 20, max: 35 },
+    tags: ["personality"],
+    modelAnswer: "",
+  },
+  {
+    id: 5,
+    text: "What are you good at when working with people?",
+    hint: "対人関係・チームでの強み。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["teamwork"],
+    modelAnswer: "",
+  },
+  {
+    id: 6,
+    text: "Tell me about a time you worked with others. What did you do?",
+    hint: "グループの中で自分が何をしたか。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["experience"],
+    modelAnswer: "",
+  },
+  {
+    id: 7,
+    text: "Tell me about a time you did something without being asked.",
+    hint: "自分から動いた経験→結果。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["initiative"],
+    modelAnswer: "",
+  },
+  {
+    id: 8,
+    text: "Tell me about a problem you helped fix.",
+    hint: "問題→自分の行動→結果。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["problem-solving"],
+    modelAnswer: "",
+  },
+  {
+    id: 9,
+    text: "What skills have you developed so far?",
+    hint: "学校・バイト・部活などで身につけた力。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["skills"],
+    modelAnswer: "",
+  },
+  {
+    id: 10,
+    text: "What kind of work environment helps you do your best?",
+    hint: "どんな職場だと力を発揮できるか。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["work-style"],
+    modelAnswer: "",
+  },
+  {
+    id: 11,
+    text: "How do you try to communicate well with others?",
+    hint: "聞く姿勢・伝え方・配慮。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["communication"],
+    modelAnswer: "",
+  },
+  {
+    id: 12,
+    text: "Tell me about something you worked hard to improve.",
+    hint: "努力→成長。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["growth"],
+    modelAnswer: "",
+  },
+  {
+    id: 13,
+    text: "Tell me about a time you helped a team succeed.",
+    hint: "チームへの貢献。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["teamwork"],
+    modelAnswer: "",
+  },
+  {
+    id: 14,
+    text: "What are you working on improving now?",
+    hint: "今改善していること。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["improvement"],
+    modelAnswer: "",
+  },
+  {
+    id: 15,
+    text: "Why should we hire you?",
+    hint: "強み＋意欲＋どう貢献できるか。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["self-promotion"],
+    modelAnswer: "",
+  },
+];
+const programGeneralQuestions: InterviewQuestion[] = [
+  {
+    id: 1,
+    text: "Tell me about yourself.",
+    hint: "Introduce background, study, interests. / 自己紹介・学業・興味。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["self-introduction"],
+    modelAnswer:
+      "My name is Yuki, and I am a university student majoring in English. I am interested in communication and learning about different cultures. I enjoy working with people and improving my skills through new experiences.",
+  },
+  {
+    id: 2,
+    text: "Tell me about the place you are from.",
+    hint: "City, features, good points. / 出身地・特徴・良いところ。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["background"],
+    modelAnswer:
+      "I am from Sapporo, which is famous for its beautiful seasons and delicious food. It is a comfortable city with both nature and urban areas. I especially like the winter festivals and the friendly atmosphere.",
+  },
+  {
+    id: 3,
+    text: "What area do you like to study, and why?",
+    hint: "Subject + reason. / 分野と理由。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["study"],
+    modelAnswer:
+      "I enjoy studying communication and language because I like connecting with people. Learning how ideas are shared across cultures is very interesting to me and useful for my future.",
+  },
+  {
+    id: 4,
+    text: "What do you usually do in your free time?",
+    hint: "Habits, hobbies. / 趣味や普段の過ごし方。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["hobby"],
+    modelAnswer:
+      "In my free time, I usually watch movies, listen to music, and spend time with my friends. I also try to study English a little every day.",
+  },
+  {
+    id: 5,
+    text: "What topics do you often talk about with friends?",
+    hint: "Daily topics. / 友達と話す内容。",
+    targetSeconds: { min: 20, max: 35 },
+    tags: ["communication"],
+    modelAnswer:
+      "I often talk about university life, hobbies, and future plans with my friends. Sometimes we also discuss movies or things happening on social media.",
+  },
+  {
+    id: 6,
+    text: "Tell me your personality.",
+    hint: "Strengths, style. / 性格。",
+    targetSeconds: { min: 20, max: 35 },
+    tags: ["personality"],
+    modelAnswer:
+      "I would describe myself as friendly and responsible. I try to stay calm in difficult situations and support people around me.",
+  },
+  {
+    id: 7,
+    text: "What makes you happy? What makes you unhappy?",
+    hint: "Contrast. / 嬉しいこと・嫌なこと。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["emotion"],
+    modelAnswer:
+      "I feel happy when I achieve something after working hard or when I help someone. I feel unhappy when I cannot express myself well or when people misunderstand each other.",
+  },
+  {
+    id: 8,
+    text: "Have you ever seriously spent a lot of time on something, such as sports or art?",
+    hint: "Dedication. / 打ち込んだ経験。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["experience"],
+    modelAnswer:
+      "Yes, I spent many years playing basketball. Through practice and games, I learned teamwork, patience, and how to keep trying even when things were difficult.",
+  },
+  {
+    id: 9,
+    text: "What skills have you developed so far?",
+    hint: "Abilities from life. / 身につけた力。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["skills"],
+    modelAnswer:
+      "I have developed communication skills and time management through my studies and part-time work. I learned how to cooperate with others and complete tasks efficiently.",
+  },
+  {
+    id: 10,
+    text: "Tell me about a difficult time you had before.",
+    hint: "Problem → action → result. / 困難→対応→結果。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["challenge"],
+    modelAnswer:
+      "One difficult time was when I had to balance study and work. I made a schedule and asked for help when necessary. In the end, I was able to finish both successfully.",
+  },
+  {
+    id: 11,
+    text: "What influenced you the most in your life so far?",
+    hint: "Person or event. / 影響を受けたこと。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["influence"],
+    modelAnswer:
+      "Meeting people from different cultures influenced me greatly. It made me more open-minded and interested in communicating with others in English.",
+  },
+  {
+    id: 12,
+    text: "What do you want to do by studying English?",
+    hint: "Purpose. / 英語学習の目的。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["goal"],
+    modelAnswer:
+      "By studying English, I want to communicate with people from around the world and expand my opportunities for work and travel.",
+  },
+  {
+    id: 13,
+    text: "Do you want to go abroad? Why or why not?",
+    hint: "Opinion + reason. / 海外に行きたいか理由。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["abroad"],
+    modelAnswer:
+      "Yes, I would like to go abroad because I want to experience different cultures and challenge myself in an international environment.",
+  },
+  {
+    id: 14,
+    text: "What do you want to be in the future, and why?",
+    hint: "Career vision. / 将来像。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["future"],
+    modelAnswer:
+      "In the future, I hope to work in a job where I can use English and help people. I want to grow professionally while contributing to society.",
+  },
+  {
+    id: 15,
+    text: "What is one goal you want to achieve this year?",
+    hint: "Short-term plan. / 今年の目標。",
+    targetSeconds: { min: 20, max: 35 },
+    tags: ["plan"],
+    modelAnswer:
+      "One goal I want to achieve this year is improving my speaking ability. I want to become more confident and express my ideas clearly.",
+  },
+];
+
+// ===== Teacher Recruitment Interview (English Teacher) =====
+const programTeacherQuestions: InterviewQuestion[] = [
+  {
+    id: 1,
+    text: "Please introduce yourself.",
+    hint: "自己紹介（学び・経験・性格を短く）。",
+    targetSeconds: { min: 20, max: 40 },
+    tags: ["self-introduction"],
+    modelAnswer: "",
+  },
+  {
+    id: 2,
+    text: "Why do you want to become an English teacher?",
+    hint: "理由＋きっかけ＋大切にしたいこと。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["motivation"],
+    modelAnswer: "",
+  },
+  {
+    id: 3,
+    text: "Describe the teacher you liked best. Why did you like them?",
+    hint: "好きだった先生の特徴＋具体例（授業・言葉・態度）。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["role-model"],
+    modelAnswer: "",
+  },
+  {
+    id: 4,
+    text: "Tell me about your ideal teacher.",
+    hint: "理想の教師像（雰囲気・指導・公平さ・関係づくり）。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["teaching-philosophy"],
+    modelAnswer: "",
+  },
+  {
+    id: 5,
+    text: "What do you think is most important in teaching English?",
+    hint: "優先順位（例：コミュニケーション/正確さ/習慣化/自信）。理由も。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["priorities"],
+    modelAnswer: "",
+  },
+  {
+    id: 6,
+    text: "How do you usually build a good relationship with students?",
+    hint: "安心感・ルール・声かけ・フィードバックの工夫。",
+    targetSeconds: { min: 25, max: 45 },
+    tags: ["classroom-management"],
+    modelAnswer: "",
+  },
+  {
+    id: 7,
+    text: "What are your strengths and weaknesses as an English teacher?",
+    hint: "長所1つ＋短所1つ＋改善策（前向きに）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["self-awareness"],
+    modelAnswer: "",
+  },
+  {
+    id: 8,
+    text: "What skill do you think you are best at?",
+    hint: "自分の得意スキル（説明力/傾聴/計画/ICTなど）＋根拠。",
+    targetSeconds: { min: 20, max: 45 },
+    tags: ["skills"],
+    modelAnswer: "",
+  },
+  {
+    id: 9,
+    text: "What skill did you have the most difficulty with, and how did you improve it?",
+    hint: "苦手→練習→工夫→変化（成長ストーリー）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["growth"],
+    modelAnswer: "",
+  },
+  {
+    id: 10,
+    text: "Describe a time you worked actively in a team.",
+    hint: "役割・行動・結果（チームで何をしたか）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["teamwork"],
+    modelAnswer: "",
+  },
+  {
+    id: 11,
+    text: "Describe a time you solved a problem or handled a difficult situation.",
+    hint: "状況→対応→結果（落ち着いて・具体的に）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["problem-solving"],
+    modelAnswer: "",
+  },
+  {
+    id: 12,
+    text: "When your students ask you how they should improve their listening, what will you say?",
+    hint: "具体策（量/質/教材/シャドーイング/要約/習慣化など）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["teaching-skills", "listening"],
+    modelAnswer: "",
+  },
+  {
+    id: 13,
+    text: "How do you encourage students who feel afraid of making mistakes?",
+    hint: "雰囲気づくり＋声かけ＋評価の工夫。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["support"],
+    modelAnswer: "",
+  },
+  {
+    id: 14,
+    text: "What job do you think is the best except an English teacher, and why?",
+    hint: "もし教師以外なら？価値観が見える答えにする。",
+    targetSeconds: { min: 20, max: 45 },
+    tags: ["values"],
+    modelAnswer: "",
+  },
+  {
+    id: 15,
+    text: "Why should we hire you?",
+    hint: "強み＋貢献＋具体例（最後は自信を持って）。",
+    targetSeconds: { min: 25, max: 50 },
+    tags: ["self-promotion"],
+    modelAnswer: "",
+  },
+];
+
 
 // 4 interview flows (question IDs) mixing categories for a “real” interview feel
+const entranceInterviewSets: InterviewSet[] = [
+  { id: "e1", label: "Set 1", sequence: [1, 2, 3, 6, 9, 12, 15] },
+  { id: "e2", label: "Set 2", sequence: [1, 4, 5, 7, 10, 13, 14] },
+  { id: "e3", label: "Set 3", sequence: [1, 2, 6, 8, 9, 12, 15] },
+];
+
+const placementInterviewSets: InterviewSet[] = [
+  { id: "p1", label: "Set 1", sequence: [1, 2, 3, 5, 8, 9, 15] },
+  { id: "p2", label: "Set 2", sequence: [1, 4, 6, 7, 10, 12, 14] },
+  { id: "p3", label: "Set 3", sequence: [1, 2, 5, 8, 11, 13, 15] },
+];
+
+const studyAbroadInterviewSets: InterviewSet[] = [
+  { id: "s1", label: "Set 1", sequence: [1, 2, 3, 4, 6, 10, 12] },
+  { id: "s2", label: "Set 2", sequence: [1, 2, 5, 7, 8, 11, 15] },
+  { id: "s3", label: "Set 3", sequence: [1, 3, 4, 9, 10, 12, 15] },
+];
+
 const interviewSets: InterviewSet[] = [
   {
     id: "set1",
@@ -186,10 +638,72 @@ const interviewSets: InterviewSet[] = [
   },
 ];
 
+const jobInterviewSets: InterviewSet[] = [
+  { id: "j1", label: "Set 1", sequence: [1, 2, 5, 6, 9, 13, 15] },
+  { id: "j2", label: "Set 2", sequence: [1, 4, 7, 11, 12, 14, 15] },
+  { id: "j3", label: "Set 3", sequence: [1, 2, 8, 12, 13, 10, 15] },
+];
+
+const generalInterviewSets: InterviewSet[] = [
+  { id: "g1", label: "Set 1", sequence: [1, 2, 3, 6, 9, 12, 14] },
+  { id: "g2", label: "Set 2", sequence: [1, 4, 5, 7, 10, 13, 15] },
+  { id: "g3", label: "Set 3", sequence: [1, 8, 9, 10, 11, 12, 14] },
+];
+
+const teacherInterviewSets: InterviewSet[] = [
+  { id: "t1", label: "Set 1", sequence: [1, 2, 4, 5, 7, 12, 15] },
+  { id: "t2", label: "Set 2", sequence: [1, 3, 6, 10, 11, 13, 15] },
+  { id: "t3", label: "Set 3", sequence: [1, 2, 8, 9, 12, 14, 15] },
+];
+// ADD HERE
+type ProgramId =
+  | "entrance"
+  | "placement"
+  | "studyabroad"
+  | "valencia"
+  | "job"
+  | "general"
+  | "teacher";
+
+const questionsByProgram: Record<ProgramId, InterviewQuestion[]> = {
+  entrance: programEntranceQuestions,
+  placement: programPlacementQuestions,
+  studyabroad: programStudyAbroadQuestions,
+  valencia: programValenciaQuestions,
+  job: programJobQuestions,
+  general: programGeneralQuestions,
+  teacher: programTeacherQuestions,
+};
+
+const interviewSetsByProgram: Record<ProgramId, InterviewSet[]> = {
+  entrance: entranceInterviewSets,
+  placement: placementInterviewSets,
+  studyabroad: studyAbroadInterviewSets,
+  valencia: interviewSets,
+  job: jobInterviewSets,
+  general: generalInterviewSets,
+  teacher: teacherInterviewSets,
+};
+
 export default function TTSPage() {
   const [text, setText] = useState(
-    "A small fire broke out today.\nNo one was hurt.\nFirefighters stopped it quickly.",
+    "A small fire broke out today.\nNo one was hurt.\nFirefighters stopped it quickly."
   );
+
+  // ===== Program selector (Phase 1) =====
+  const programs = [
+  { id: "entrance", label: "University Entrance Exam" },
+  { id: "placement", label: "University Speaking Placement" },
+  { id: "studyabroad", label: "Study Abroad (General)" },
+  { id: "valencia", label: "Valencia Program" },
+  { id: "job", label: "Job Interview" },
+  { id: "general", label: "General Interview" },
+  { id: "teacher", label: "Teacher Recruitment Interview" },
+];
+
+  const [currentProgram, setCurrentProgram] = useState("valencia");
+  // default = Valencia world for now
+
   const [voice, setVoice] = useState("en-US-JennyNeural");
   // UI speed (0.3, 0.5, 0.8, 1.0,1.2)
   const [speed, setSpeed] = useState(0.5);
@@ -197,11 +711,13 @@ export default function TTSPage() {
   const [loading, setLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Current question (index in valenciaQuestions)
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const currentQuestion: InterviewQuestion =
-    valenciaQuestions[currentQuestionIndex];
+  // Current question (index in questions)
+const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
+const questions: InterviewQuestion[] = questionsByProgram[currentProgram] ?? [];
+
+const currentQuestion: InterviewQuestion =
+  questions[currentQuestionIndex] ?? programValenciaQuestions[0];
   const [showModelAnswer, setShowModelAnswer] = useState(false);
 
   // Interview set state
@@ -249,41 +765,53 @@ export default function TTSPage() {
   ];
 
   const setQuestionById = (questionId: number) => {
-    const idx = valenciaQuestions.findIndex((q) => q.id === questionId);
+    const idx = questions.findIndex((q) => q.id === questionId);
     if (idx === -1) return;
     setCurrentQuestionIndex(idx);
-    setText(valenciaQuestions[idx].text);
+    setText(questions[idx].text);
     setShowModelAnswer(false);
   };
 
-  const handleSelectSet = (setIdx: number) => {
-    if (setIdx < 0 || setIdx >= interviewSets.length) return;
-    const selectedSet = interviewSets[setIdx];
-    setCurrentSetIndex(setIdx);
-    setCurrentSetPos(0);
-    setQuestionById(selectedSet.sequence[0]);
-  };
+const handleSelectSet = (setIdx: number) => {
+  const sets = interviewSetsByProgram[currentProgram] ?? [];
+  if (sets.length === 0) return;
+  if (setIdx < 0 || setIdx >= sets.length) return;
 
-  const handleNextInSet = () => {
-    const selectedSet = interviewSets[currentSetIndex];
-    if (currentSetPos >= selectedSet.sequence.length - 1) return;
-    const newPos = currentSetPos + 1;
-    setCurrentSetPos(newPos);
-    setQuestionById(selectedSet.sequence[newPos]);
-  };
+  const selected = sets[setIdx];
+  setCurrentSetIndex(setIdx);
+  setCurrentSetPos(0);
+  setQuestionById(selected.sequence[0]);
+};
 
-  const handlePrevInSet = () => {
-    const selectedSet = interviewSets[currentSetIndex];
-    if (currentSetPos <= 0) return;
-    const newPos = currentSetPos - 1;
-    setCurrentSetPos(newPos);
-    setQuestionById(selectedSet.sequence[newPos]);
-  };
+const handleNextInSet = () => {
+  const sets = interviewSetsByProgram[currentProgram] ?? [];
+  if (sets.length === 0) return;
 
+  const selected = sets[currentSetIndex] ?? sets[0];
+  if (!selected) return;
+  if (currentSetPos >= selected.sequence.length - 1) return;
+
+  const newPos = currentSetPos + 1;
+  setCurrentSetPos(newPos);
+  setQuestionById(selected.sequence[newPos]);
+};
+
+const handlePrevInSet = () => {
+  const sets = interviewSetsByProgram[currentProgram] ?? [];
+  if (sets.length === 0) return;
+
+  const selected = sets[currentSetIndex] ?? sets[0];
+  if (!selected) return;
+  if (currentSetPos <= 0) return;
+
+  const newPos = currentSetPos - 1;
+  setCurrentSetPos(newPos);
+  setQuestionById(selected.sequence[newPos]);
+};
   const handleSelectQuestion = (index: number) => {
-    if (index < 0 || index >= valenciaQuestions.length) return;
+    if (index < 0 || index >= questions.length) return;
     setCurrentQuestionIndex(index);
-    setText(valenciaQuestions[index].text);
+    setText(questions[index].text);
     setShowModelAnswer(false);
     // We do NOT change currentSetPos here; set flow is optional
   };
@@ -450,9 +978,9 @@ export default function TTSPage() {
     }
   };
 
-  const selectedSet = interviewSets[currentSetIndex];
-  const setLength = selectedSet.sequence.length;
-
+  const activeSets = interviewSetsByProgram[currentProgram] ?? [];
+  const selectedSet = activeSets[currentSetIndex] ?? activeSets[0];
+  const setLength = selectedSet?.sequence.length ?? 0;
   return (
   <main
     style={{
@@ -485,221 +1013,261 @@ export default function TTSPage() {
             fontWeight: 600,
           }}
         >
-          Valencia Interview TTS Practice
+          Universal Interview Trainer
         </h1>
+        {/* === Program Selector (Phase 1) === */}
+<section
+  style={{
+    marginBottom: 16,
+    padding: 16,
+    borderRadius: 12,
+    border: "1px solid #1f2937",
+    background: "#020617",
+  }}
+>
+  <h2 style={{ fontSize: 18, marginBottom: 8 }}>Program</h2>
 
-        {/* === Valencia Interview Question Selector === */}
-        <section
+  <div
+    style={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 8,
+      alignItems: "center",
+    }}
+  >
+    {programs.map((p) => (
+      <button
+        key={p.id}
+        type="button"
+        onClick={() => setCurrentProgram(p.id)}
+        style={{
+          padding: "6px 12px",
+          borderRadius: 999,
+          border:
+            currentProgram === p.id
+              ? "2px solid #38bdf8"
+              : "1px solid #4b5563",
+          backgroundColor:
+            currentProgram === p.id ? "#0f172a" : "#1e293b",
+          color: "white",
+          cursor: "pointer",
+          fontSize: 13,
+        }}
+      >
+        {p.label}
+      </button>
+    ))}
+
+    <span style={{ marginLeft: "auto", fontSize: 12, color: "#9ca3af" }}>
+      Current:{" "}
+      {programs.find((p) => p.id === currentProgram)?.label || currentProgram}
+    </span>
+  </div>
+  </section>
+
+        {/* === Interview Question Control (Valencia only for now) === */}
+{questions.length > 0 && activeSets.length > 0 && selectedSet && (
+  <section
+    style={{
+      marginBottom: 20,
+      padding: 16,
+      borderRadius: 12,
+      border: "1px solid #1f2937",
+      background: "#020617",
+    }}
+  >
+    <h2 style={{ fontSize: 18, marginBottom: 8 }}>
+      Interview Question Control
+    </h2>
+
+    {/* Interview Set selector */}
+    <div
+      style={{
+        marginBottom: 10,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 8,
+        alignItems: "center",
+      }}
+    >
+      <span style={{ fontSize: 14, marginRight: 4 }}>Interview Set:</span>
+      {activeSets.map((s, idx) => (
+        <button
+          key={s.id}
+          type="button"
+          onClick={() => handleSelectSet(idx)}
           style={{
-            marginBottom: 20,
-            padding: 16,
-            borderRadius: 12,
-            border: "1px solid #1f2937",
-            background: "#020617",
+            padding: "4px 10px",
+            borderRadius: 999,
+            border:
+              idx === currentSetIndex
+                ? "2px solid #38bdf8"
+                : "1px solid #4b5563",
+            backgroundColor: idx === currentSetIndex ? "#0f172a" : "#1e293b",
+            color: "white",
+            cursor: "pointer",
+            fontSize: 13,
           }}
         >
-          <h2 style={{ fontSize: 18, marginBottom: 8 }}>
-            Interview Question Control
-          </h2>
+          {s.label}
+        </button>
+      ))}
+      <span
+        style={{
+          fontSize: 12,
+          color: "#9ca3af",
+          marginLeft: "auto",
+        }}
+      >
+        Question {currentSetPos + 1} / {setLength} in {selectedSet.label}
+      </span>
+    </div>
 
-          {/* Interview Set selector */}
-          <div
-            style={{
-              marginBottom: 10,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 8,
-              alignItems: "center",
-            }}
-          >
-            <span style={{ fontSize: 14, marginRight: 4 }}>Interview Set:</span>
-            {interviewSets.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => handleSelectSet(idx)}
-                style={{
-                  padding: "4px 10px",
-                  borderRadius: 999,
-                  border:
-                    idx === currentSetIndex
-                      ? "2px solid #38bdf8"
-                      : "1px solid #4b5563",
-                  backgroundColor:
-                    idx === currentSetIndex ? "#0f172a" : "#1e293b",
-                  color: "white",
-                  cursor: "pointer",
-                  fontSize: 13,
-                }}
-              >
-                {s.label}
-              </button>
-            ))}
-            <span
-              style={{
-                fontSize: 12,
-                color: "#9ca3af",
-                marginLeft: "auto",
-              }}
-            >
-              Question {currentSetPos + 1} / {setLength} in {selectedSet.label}
-            </span>
-          </div>
+    {/* Question index buttons (Q1–Q15) */}
+    <div
+      style={{
+        marginBottom: 12,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 6,
+      }}
+    >
+      {questions.map((q, idx) => (
+        <button
+          key={q.id}
+          type="button"
+          onClick={() => handleSelectQuestion(idx)}
+          style={{
+            padding: "4px 8px",
+            borderRadius: 6,
+            border:
+              idx === currentQuestionIndex
+                ? "2px solid #38bdf8"
+                : "1px solid #4b5563",
+            backgroundColor: idx === currentQuestionIndex ? "#0f172a" : "#1e293b",
+            color: "white",
+            cursor: "pointer",
+            fontSize: 12,
+            fontWeight: idx === currentQuestionIndex ? "bold" : "normal",
+          }}
+        >
+          Q{q.id}
+        </button>
+      ))}
+    </div>
 
-          {/* Question index buttons (Q1–Q15) */}
-          <div
-            style={{
-              marginBottom: 12,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 6,
-            }}
-          >
-            {valenciaQuestions.map((q, idx) => (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => handleSelectQuestion(idx)}
-                style={{
-                  padding: "4px 8px",
-                  borderRadius: 6,
-                  border:
-                    idx === currentQuestionIndex
-                      ? "2px solid #38bdf8"
-                      : "1px solid #4b5563",
-                  backgroundColor:
-                    idx === currentQuestionIndex ? "#0f172a" : "#1e293b",
-                  color: "white",
-                  cursor: "pointer",
-                  fontSize: 12,
-                  fontWeight:
-                    idx === currentQuestionIndex ? "bold" : "normal",
-                }}
-              >
-                Q{q.id}
-              </button>
-            ))}
-          </div>
+    {/* Current question display */}
+    <div style={{ marginBottom: 4 }}>
+      <strong>Question {currentQuestion.id}:</strong>{" "}
+      <span>{currentQuestion.text}</span>
+    </div>
+    <div style={{ fontSize: 13, color: "#9ca3af", marginBottom: 2 }}>
+      <strong>Hint:</strong> {currentQuestion.hint}
+    </div>
+    <div style={{ fontSize: 12, color: "#6b7280", marginBottom: 10 }}>
+      Recommended length: {currentQuestion.targetSeconds.min}–
+      {currentQuestion.targetSeconds.max} seconds
+    </div>
 
-          {/* Current question display */}
-          <div style={{ marginBottom: 4 }}>
-            <strong>Question {currentQuestion.id}:</strong>{" "}
-            <span>{currentQuestion.text}</span>
-          </div>
-          <div style={{ fontSize: 13, color: "#9ca3af", marginBottom: 2 }}>
-            <strong>Hint:</strong> {currentQuestion.hint}
-          </div>
-          <div style={{ fontSize: 12, color: "#6b7280", marginBottom: 10 }}>
-            Recommended length: {currentQuestion.targetSeconds.min}–
-            {currentQuestion.targetSeconds.max} seconds
-          </div>
+    {/* Model answer toggle + send to TTS */}
+    <div
+      style={{
+        marginBottom: 10,
+        display: "flex",
+        gap: 8,
+        flexWrap: "wrap",
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => setShowModelAnswer((v) => !v)}
+        style={{
+          padding: "6px 12px",
+          borderRadius: 6,
+          border: "none",
+          background: showModelAnswer ? "#f97316" : "#4b5563",
+          color: "white",
+          cursor: "pointer",
+          fontSize: 13,
+        }}
+      >
+        {showModelAnswer ? "Hide model answer" : "Show model answer"}
+      </button>
 
-          {/* Model answer toggle + send to TTS */}
-          <div
-            style={{
-              marginBottom: 10,
-              display: "flex",
-              gap: 8,
-              flexWrap: "wrap",
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setShowModelAnswer((v) => !v)}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 6,
-                border: "none",
-                background: showModelAnswer ? "#f97316" : "#4b5563",
-                color: "white",
-                cursor: "pointer",
-                fontSize: 13,
-              }}
-            >
-              {showModelAnswer ? "Hide model answer" : "Show model answer"}
-            </button>
+      <button
+        type="button"
+        onClick={() => setText(currentQuestion.modelAnswer)}
+        style={{
+          padding: "6px 12px",
+          borderRadius: 6,
+          border: "none",
+          background: "#22c55e",
+          color: "black",
+          cursor: "pointer",
+          fontSize: 13,
+        }}
+      >
+        Send model answer to TTS
+      </button>
+    </div>
 
-            <button
-              type="button"
-              onClick={() => setText(currentQuestion.modelAnswer)}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 6,
-                border: "none",
-                background: "#22c55e",
-                color: "black",
-                cursor: "pointer",
-                fontSize: 13,
-              }}
-            >
-              Send model answer to TTS
-            </button>
-          </div>
+    {showModelAnswer && (
+      <div
+        style={{
+          marginBottom: 10,
+          padding: 10,
+          borderRadius: 8,
+          background: "#0b1120",
+          border: "1px solid #1f2937",
+          fontSize: 13,
+          lineHeight: 1.5,
+          color: "#e5e7eb",
+        }}
+      >
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>
+          Model answer (example):
+        </div>
+        <div>{currentQuestion.modelAnswer}</div>
+      </div>
+    )}
 
-          {showModelAnswer && (
-            <div
-              style={{
-                marginBottom: 10,
-                padding: 10,
-                borderRadius: 8,
-                background: "#0b1120",
-                border: "1px solid #1f2937",
-                fontSize: 13,
-                lineHeight: 1.5,
-                color: "#e5e7eb",
-              }}
-            >
-              <div
-                style={{
-                  fontWeight: 600,
-                  marginBottom: 4,
-                }}
-              >
-                Model answer (example):
-              </div>
-              <div>{currentQuestion.modelAnswer}</div>
-            </div>
-          )}
-
-          {/* Prev / Next within the selected set */}
-          <div style={{ display: "flex", gap: 8 }}>
-            <button
-              type="button"
-              onClick={handlePrevInSet}
-              disabled={currentSetPos === 0}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 6,
-                border: "none",
-                background: currentSetPos === 0 ? "#4b5563" : "#475569",
-                color: "white",
-                cursor: currentSetPos === 0 ? "default" : "pointer",
-                fontSize: 13,
-              }}
-            >
-              ◀ Previous
-            </button>
-            <button
-              type="button"
-              onClick={handleNextInSet}
-              disabled={currentSetPos === setLength - 1}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 6,
-                border: "none",
-                background:
-                  currentSetPos === setLength - 1 ? "#4b5563" : "#38bdf8",
-                color: currentSetPos === setLength - 1 ? "white" : "black",
-                cursor:
-                  currentSetPos === setLength - 1 ? "default" : "pointer",
-                fontSize: 13,
-              }}
-            >
-              Next ▶
-            </button>
-          </div>
-        </section>
-
+    {/* Prev / Next within the selected set */}
+    <div style={{ display: "flex", gap: 8 }}>
+      <button
+        type="button"
+        onClick={handlePrevInSet}
+        disabled={currentSetPos === 0}
+        style={{
+          padding: "6px 12px",
+          borderRadius: 6,
+          border: "none",
+          background: currentSetPos === 0 ? "#4b5563" : "#475569",
+          color: "white",
+          cursor: currentSetPos === 0 ? "default" : "pointer",
+          fontSize: 13,
+        }}
+      >
+        ◀ Previous
+      </button>
+      <button
+        type="button"
+        onClick={handleNextInSet}
+        disabled={currentSetPos === setLength - 1}
+        style={{
+          padding: "6px 12px",
+          borderRadius: 6,
+          border: "none",
+          background: currentSetPos === setLength - 1 ? "#4b5563" : "#38bdf8",
+          color: currentSetPos === setLength - 1 ? "white" : "black",
+          cursor: currentSetPos === setLength - 1 ? "default" : "pointer",
+          fontSize: 13,
+        }}
+      >
+        Next ▶
+      </button>
+    </div>
+  </section>
+)}
         <div
           style={{
             display: "flex",
