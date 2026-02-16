@@ -691,17 +691,16 @@ export default function TTSPage() {
   );
 
   // ===== Program selector (Phase 1) =====
-  const programs = [
-  { id: "entrance", label: "University Entrance Exam" },
-  { id: "placement", label: "University Speaking Placement" },
-  { id: "studyabroad", label: "Study Abroad (General)" },
-  { id: "valencia", label: "Valencia Program" },
-  { id: "job", label: "Job Interview" },
-  { id: "general", label: "General Interview" },
-  { id: "teacher", label: "Teacher Recruitment Interview" },
+  const programs: { id: ProgramId; label: string }[] = [
+    { id: "entrance", label: "University Entrance Exam" },
+    { id: "placement", label: "University Speaking Placement" },
+    { id: "studyabroad", label: "Study Abroad (General)" },
+    { id: "valencia", label: "Valencia Program" },
+    { id: "job", label: "Job Interview" },
+    { id: "general", label: "General Interview" },
+    { id: "teacher", label: "Teacher Recruitment Interview" },
 ];
-
-  const [currentProgram, setCurrentProgram] = useState("valencia");
+  const [currentProgram, setCurrentProgram] = useState<ProgramId>("valencia");
   // default = Valencia world for now
 
   const [voice, setVoice] = useState("en-US-JennyNeural");
