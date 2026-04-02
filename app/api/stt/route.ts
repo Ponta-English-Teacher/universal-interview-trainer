@@ -41,6 +41,9 @@ export async function POST(req: NextRequest) {
     );
   } catch (e: any) {
     console.error("Error in /api/stt:", e);
-    return new Response("Internal error in /api/stt.", { status: 500 });
+    return new Response(
+      e?.message ? `Internal error in /api/stt: ${e.message}` : "Internal error in /api/stt.",
+      { status: 500 }
+    );
   }
 }

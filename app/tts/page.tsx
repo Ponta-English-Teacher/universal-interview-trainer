@@ -871,9 +871,28 @@ const handlePrevInSet = () => {
         return;
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
-      const chunks: BlobPart[] = [];
+const stream = await navigator.mediaDevices.getUserMedia({
+  audio: {
+    echoCancellation: true,
+    noiseSuppression: true,
+    autoGainControl: true,
+  },
+});
+
+let mimeType = "";
+if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+  mimeType = "audio/webm;codecs=opus";
+} else if (MediaRecorder.isTypeSupported("audio/webm")) {
+  mimeType = "audio/webm";
+} else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+  mimeType = "audio/mp4";
+}
+
+const recorder = mimeType
+  ? new MediaRecorder(stream, { mimeType })
+  : new MediaRecorder(stream);
+
+const chunks: BlobPart[] = [];
 
       recorder.ondataavailable = (event) => {
         if (event.data && event.data.size > 0) {
@@ -881,20 +900,27 @@ const handlePrevInSet = () => {
         }
       };
 
-      recorder.onstop = async () => {
-        // stop tracks
-        stream.getTracks().forEach((t) => t.stop());
-        mediaStreamRef.current = null;
-        mediaRecorderRef.current = null;
+recorder.onstop = async () => {
+  console.log("onstop fired");
+  stream.getTracks().forEach((t) => t.stop());
+  mediaStreamRef.current = null;
+  mediaRecorderRef.current = null;
 
-        const blob = new Blob(chunks, { type: "audio/webm" });
-        await runWhisperTranscription(blob);
-      };
+  const actualType = recorder.mimeType || "audio/webm";
+  const blob = new Blob(chunks, { type: actualType });
+
+  console.log("Recorder mimeType:", actualType);
+  console.log("Recorded chunks:", chunks.length);
+  console.log("Blob size:", blob.size);
+  console.log("Blob type:", blob.type);
+
+  await runWhisperTranscription(blob);
+};
 
       mediaRecorderRef.current = recorder;
       mediaStreamRef.current = stream;
       setIsRecording(true);
-      recorder.start();
+      recorder.start(250);
     } catch (e: any) {
       console.error(e);
       setSttError("Could not start recording.");
@@ -903,15 +929,26 @@ const handlePrevInSet = () => {
   };
 
   const stopRecording = () => {
-    const recorder = mediaRecorderRef.current;
-    if (!recorder) return;
-    try {
-      recorder.stop();
-    } catch (e) {
-      console.error(e);
-    }
-    setIsRecording(false);
-  };
+  const recorder = mediaRecorderRef.current;
+  console.log("STOP pressed");
+  console.log("Recorder:", recorder);
+
+  if (!recorder) {
+    console.log("No recorder found");
+    return;
+  }
+
+  console.log("Recorder state before stop:", recorder.state);
+
+  try {
+    recorder.stop();
+    console.log("recorder.stop() called");
+  } catch (e) {
+    console.error("Stop error:", e);
+  }
+
+  setIsRecording(false);
+};
 
   const runWhisperTranscription = async (blob: Blob) => {
     try {
@@ -919,13 +956,20 @@ const handlePrevInSet = () => {
       setSttError(null);
 
       const formData = new FormData();
-      formData.append("file", blob, "answer.webm");
 
-      const res = await fetch("/api/stt", {
-        method: "POST",
-        body: formData,
-      });
+const filename =
+  blob.type.includes("mp4") ? "answer.mp4" : "answer.webm";
 
+console.log("Sending STT blob size:", blob.size);
+console.log("Sending STT blob type:", blob.type);
+console.log("Sending STT filename:", filename);
+
+formData.append("file", blob, filename);
+
+const res = await fetch("/api/stt", {
+  method: "POST",
+  body: formData,
+});
       if (!res.ok) {
         const msg = await res.text();
         throw new Error(msg || "Failed to transcribe audio.");
